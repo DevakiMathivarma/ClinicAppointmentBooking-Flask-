@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ title or "Clinic" }}{% endblock %}
+{% block content %}
+
+{% if mode == "register" %}
+<section class="glass-card float-in">
+  <h2>Create account</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label class="label">Name {{ form.name(class="input") }}</label>
+    <label class="label">Email {{ form.email(class="input") }}</label>
+    <label class="label">Password {{ form.password(class="input") }}</label>
+    <label class="label">Confirm {{ form.confirm(class="input") }}</label>
+    <label class="label">Role {{ form.role(class="input", id="role") }}</label>
+    <label class="label" id="specrow" style="display:none;">Specialty (if Doctor) {{ form.specialty(class="input") }}</label>
+    {{ form.submit(class="btn solid wobble") }}
+  </form>
+  <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+</section>
+<script>
+ const role = document.getElementById('role'); const row = document.getElementById('specrow');
+ function toggle(){ row.style.display = role.value==='doctor' ? 'block':'none'; }
+ role?.addEventListener('change', toggle); toggle();
+</script>
+
+{% elif mode == "login" %}
+<section class="glass-card float-in">
+  <h2>Sign in</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label class="label">Email {{ form.email(class="input") }}</label>
+    <label class="label">Password {{ form.password(class="input") }}</label>
+    {{ form.submit(class="btn solid pulse") }}
+  </form>
+  <div class="muted" style="margin-top:1rem;">
+    <strong>Demo doctor:</strong> dr.demo@clinic.local / password123
+  </div>
+</section>
+
+{% elif mode == "myappts" %}
+<section class="glass-card float-in">
+  <h2>My Appointments</h2>
+  <div class="table">
+    <div class="tr head"><div>Doctor</div><div>Specialty</div><div>Start (UTC)</div><div>Status</div><div>Actions</div></div>
+    {% for a in appts %}
+      <div class="tr hover-raise">
+        <div>Dr. {{ a.doctor.user.name }}</div>
+        <div>{{ a.doctor.specialty }}</div>
+        <div>{{ a.slot.start_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        <div><span class="badge {{ a.status }}">{{ a.status }}</span></div>
+        <div class="row-actions">
+          {% if a.status == 'booked' %}
+          <form method="post" action="{{ url_for('cancel_appt', appt_id=a.id) }}"><button class="btn small" type="submit">Cancel</button></form>
+          <form method="post" action="{{ url_for('remind_now', appt_id=a.id) }}"><button class="btn small solid" type="submit">Send Reminder</button></form>
+          {% else %}-{% endif %}
+        </div>
+      </div>
+    {% else %}
+      <p class="muted">You have no appointments yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

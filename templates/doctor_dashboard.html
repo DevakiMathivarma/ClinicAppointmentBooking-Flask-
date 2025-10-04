@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard • Clinic{% endblock %}
+{% block content %}
+<div class="grid two">
+  <section class="glass-card float-in">
+    <h2>Add Slot</h2>
+    <p class="muted">Times are taken as {{ tz }} and stored in UTC.</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <label class="label">Start {{ form.start_at(class="input") }}</label>
+      <label class="label">End {{ form.end_at(class="input") }}</label>
+      {{ form.submit(class="btn solid pulse") }}
+    </form>
+  </section>
+
+  <section class="glass-card float-in-delay">
+    <h2>Your Slots</h2>
+    <div class="table">
+      <div class="tr head"><div>Start (UTC)</div><div>End (UTC)</div><div>Booked?</div><div>Actions</div><div></div></div>
+      {% for s in slots %}
+        <div class="tr hover-raise">
+          <div>{{ s.start_at.strftime('%Y-%m-%d %H:%M') }}</div>
+          <div>{{ s.end_at.strftime('%Y-%m-%d %H:%M') }}</div>
+          <div>{{ 'Yes' if s.is_booked else 'No' }}</div>
+          <div>
+            {% if not s.is_booked %}
+            <form method="post" action="{{ url_for('delete_slot', slot_id=s.id) }}"><button class="btn small" type="submit">Delete</button></form>
+            {% else %}-{% endif %}
+          </div>
+          <div></div>
+        </div>
+      {% else %}
+        <p class="muted">No slots yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="glass-card float-in">
+  <h2>Appointments</h2>
+  <div class="table">
+    <div class="tr head"><div>Patient</div><div>Start (UTC)</div><div>Status</div><div></div><div></div></div>
+    {% for a in appts %}
+      <div class="tr hover-raise">
+        <div>{{ a.patient.name }}</div>
+        <div>{{ a.slot.start_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        <div><span class="badge {{ a.status }}">{{ a.status }}</span></div>
+        <div></div><div></div>
+      </div>
+    {% else %}
+      <p class="muted">No appointments yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

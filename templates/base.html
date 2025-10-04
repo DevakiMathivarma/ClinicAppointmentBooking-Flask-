@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{% block title %}Clinic App{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <nav class="nav glass-card fade-in">
+    <div class="brand breathe">🩺 Clinic</div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Book</a>
+      {% if current_user.is_authenticated and current_user.role=='patient' %}
+        <a href="{{ url_for('my_appointments') }}">My Appointments</a>
+      {% endif %}
+      {% if current_user.is_authenticated and current_user.role=='doctor' %}
+        <a href="{{ url_for('doctor_dashboard') }}">Doctor Dashboard</a>
+      {% endif %}
+      {% if current_user.is_authenticated %}
+        <span class="hello">Hi, {{ current_user.name }}</span>
+        <a class="btn small" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a class="btn small" href="{{ url_for('login') }}">Login</a>
+        <a class="btn small solid" href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container slide-up">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for cat, msg in messages %}
+            <div class="flash {{ cat }} wobble">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer glass-card fade-in-delay">
+    <span>© 2025 Clinic App • Flask</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

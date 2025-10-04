@@ -1,0 +1,128 @@
+:root{
+  --bg:#0b1025; --bg2:#101637; --card:rgba(255,255,255,.10); --stroke:rgba(255,255,255,.18);
+  --text:#eef2ff; --muted:#b5c1ff; --accent:#8ea1ff; --accent2:#5ff3e3; --hot:#ffd166;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Arial;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% 0%, #1d235e 0, var(--bg) 60%),
+    linear-gradient(135deg, #0b1025 0%, #121a3a 100%);
+  overflow-x:hidden;
+  animation: bg-pan 18s linear infinite;
+}
+
+/* subtle moving grid background */
+.bg-grid{
+  position:fixed; inset:0; pointer-events:none; opacity:.18;
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  animation: drift 30s linear infinite;
+}
+
+a{color:var(--accent); text-decoration:none}
+a:hover{ text-decoration:underline }
+.container{max-width:1100px; margin: 90px auto 80px; padding: 0 16px;}
+.grid.two{display:grid; grid-template-columns: 1fr 1fr; gap: 16px}
+@media (max-width:900px){ .grid.two{grid-template-columns:1fr} }
+
+/* nav */
+.nav{
+  position: fixed; top:12px; left:50%; transform:translateX(-50%);
+  width:min(1100px, calc(100% - 24px)); display:flex; align-items:center; justify-content:space-between;
+  padding: 12px 16px; z-index:10;
+}
+.brand{font-weight:800; letter-spacing:.5px; font-size:1.05rem}
+
+.nav-links{display:flex; gap:12px; align-items:center}
+.nav a{ padding:6px 10px; border-radius:12px; }
+.hello{color:var(--muted); margin-right:8px}
+
+/* cards */
+.glass-card{
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.04);
+}
+
+/* buttons */
+.btn{
+  display:inline-block; border:1px solid var(--stroke); padding:10px 16px; border-radius:12px;
+  color:var(--text); background: rgba(255,255,255,.04); cursor:pointer; transition:.2s transform,.25s box-shadow,.2s background;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,.3);}
+.btn.solid{
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color:#0b1022; border:none; box-shadow: 0 8px 18px rgba(0,0,0,.35);
+}
+.btn.small{ padding:6px 10px; font-size:.9rem }
+
+/* form */
+.label{display:block; margin-bottom:10px; font-size:.95rem}
+.input{
+  width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--stroke);
+  background: rgba(255,255,255,.06); color:var(--text); outline:none; transition: .2s border, .2s transform;
+}
+.input:focus{ border-color: var(--accent2); transform: translateY(-1px) }
+
+/* lists & tables */
+.doctor-list{ display:grid; gap:12px }
+.doctor-card{
+  display:flex; gap:12px; align-items:center; padding:12px;
+  border:1px solid var(--stroke); border-radius:14px; color:var(--text);
+  background: rgba(255,255,255,.06); position:relative; overflow:hidden;
+}
+.doctor-card .pill{
+  margin-left:auto; font-size:.8rem; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid var(--stroke)
+}
+.avatar{ width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:800;
+  background: linear-gradient(135deg, var(--accent), var(--accent2)); color:#0b1022; box-shadow:0 6px 18px rgba(0,0,0,.35) }
+
+.slot-list{ display:grid; gap:10px; margin-top:10px }
+.slot-row{ display:flex; justify-content:space-between; align-items:center; border:1px dashed var(--stroke); border-radius:12px; padding:10px 12px; background:rgba(255,255,255,.04) }
+.slot-time{ font-weight:700 }
+
+.table{ display:grid; gap:6px; margin-top:10px }
+.tr{ display:grid; grid-template-columns: 1.3fr 1fr 1fr .9fr 1fr; gap:8px; align-items:center; border:1px solid var(--stroke); border-radius:12px; padding:8px 10px; background: rgba(255,255,255,.05) }
+.tr.head{ background: rgba(255,255,255,.10); font-weight:700 }
+.table .tr .row-actions{ display:flex; gap:8px }
+.badge{ padding:4px 8px; border-radius:999px; border:1px solid var(--stroke); font-size:.85rem }
+.badge.booked{ border-color:#2dd4bf } .badge.cancelled{ border-color:#fb7185 } .badge.completed{ border-color:#60a5fa }
+
+.flash-wrap{ display:grid; gap:8px; margin-bottom:16px }
+.flash{ padding:10px 12px; border-radius:12px; border:1px solid var(--stroke); background: rgba(255,255,255,.08) }
+.flash.success{ border-color:#2dd4bf } .flash.danger{ border-color:#fb7185 }
+.flash.info{ border-color:#60a5fa } .flash.warning{ border-color:#fbbf24 }
+
+.footer{ position: sticky; bottom:0; margin: 20px auto; max-width:1100px; display:flex; justify-content:center }
+
+/* fun micro-animations */
+@keyframes bg-pan{0%{background-position:0 0,0 0}100%{background-position:800px 0,0 0}}
+@keyframes drift{0%{background-position:0 0,0 0}100%{background-position:80px 120px,120px 80px}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes slideup{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+@keyframes wobble-kf{0%{transform:translateY(0)}50%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+@keyframes breathe-kf{0%{letter-spacing:.3px}50%{letter-spacing:1.6px}100%{letter-spacing:.3px}}
+@keyframes gleam-kf{0%{filter:saturate(1)}50%{filter:saturate(1.4)}100%{filter:saturate(1)}}
+@keyframes shimmer-kf{0%{background-position:-300px 0}100%{background-position:300px 0}}
+
+.fade-in{animation: fadein .6s ease both}
+.fade-in-delay{animation: fadein .8s ease .2s both}
+.slide-up{animation: slideup .45s ease both}
+.float-in{animation: slideup .5s ease both}
+.float-in-delay{animation: slideup .6s ease .1s both}
+.wobble{animation: wobble-kf .9s ease both}
+.breathe{animation: breathe-kf 4s ease-in-out infinite}
+.gleam{animation: gleam-kf 3s ease-in-out infinite}
+.hover-raise{transition: transform .2s, box-shadow .2s}
+.hover-raise:hover{transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.35)}
+.pulse{animation: wobble-kf 1.5s ease-in-out infinite}
+.shimmer{background-image: linear-gradient(90deg, rgba(255,255,255,.05) 25%, rgba(255,255,255,.1) 50%, rgba(255,255,255,.05) 75%); background-size: 600px 100%; animation: shimmer-kf 2.2s linear infinite}
+.muted{ color: var(--muted) }

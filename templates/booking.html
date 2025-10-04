@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment • Clinic{% endblock %}
+{% block content %}
+<div class="grid two">
+  <section class="glass-card float-in">
+    <h2>Find a doctor</h2>
+    <div class="doctor-list">
+      {% for d in doctors %}
+      <a class="doctor-card hover-raise" href="{{ url_for('home', doctor_id=d.id) }}">
+        <div class="avatar gleam">{{ d.user.name[0] }}</div>
+        <div>
+          <div class="doc-name">Dr. {{ d.user.name }}</div>
+          <div class="muted">{{ d.specialty }}</div>
+        </div>
+        <span class="pill">View Slots</span>
+      </a>
+      {% else %}
+        <p class="muted">No doctors yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="glass-card float-in-delay">
+    <h2>Available slots</h2>
+    {% if selected_doctor %}
+      <div class="muted">Dr. {{ selected_doctor.user.name }} • {{ selected_doctor.specialty }}</div>
+      <div class="slot-list">
+        {% for s in slots %}
+        <form method="post" action="{{ url_for('book_slot', slot_id=s.id) }}" class="slot-row shimmer">
+          <div>
+            <div class="slot-time">{{ s.start_at.strftime('%Y-%m-%d %H:%M') }} UTC</div>
+            <div class="muted">Duration: {{ ((s.end_at - s.start_at).seconds // 60) }} mins</div>
+          </div>
+          <button class="btn solid pulse" type="submit">Book</button>
+        </form>
+        {% else %}
+          <p class="muted">No upcoming slots.</p>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">Select a doctor to see slots.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
